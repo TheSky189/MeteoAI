@@ -1,6 +1,6 @@
 # MeteoAI
 
-Independent open-source weather platform by TheSky189. **v0.5.0 multilingual dashboard preview (not a production release).**
+Independent open-source weather platform by TheSky189. **v1.0 Beta candidate preparation (not a production release).**
 
 ## What works in this version
 - FastAPI endpoints for city search and current/daily/hourly numerical forecasts from Open-Meteo.
@@ -66,6 +66,9 @@ See [collection and deployment](docs/deployment-ml.md) for the opt-in ML Docker 
 
 ## Web dashboard
 See [web documentation](docs/web.md) for favorites, interactive charts, localization, and the MapLibre location map. Actual ML library and Spark integration checks are configured in CI; live data training remains pending.
+
+## Beta readiness
+See [Beta checklist](docs/beta.md) for Windows deployment, real-data research and release gates. This is not a published Beta.
 
 ## Roadmap
 - Remaining v0.2: live integration verification, historical daily training alignment and scalable ingestion.
