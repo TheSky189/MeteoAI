@@ -1,6 +1,6 @@
 # MeteoAI
 
-Independent open-source weather platform by TheSky189. **v0.1.0 foundation (not a production release).**
+Independent open-source weather platform by TheSky189. **v0.2.0 data ingestion foundation (not a production release).**
 
 ## What works in this version
 - FastAPI endpoints for city search and current/daily/hourly numerical forecasts from Open-Meteo.
@@ -46,8 +46,11 @@ npm run typecheck
 npm run build
 ```
 
+## Historical observations
+The [data pipeline](pipeline/README.md) supports incremental AEMET ingestion, validation and SQLite storage. Set your own AEMET_API_KEY before running it. No live AEMET test has been performed yet.
+
 ## Roadmap
-- v0.2: AEMET incremental ingestion, archived model runs, Spark/Parquet, PostgreSQL and Redis integration.
+- Remaining v0.2: archived model runs, Spark/Parquet, PostgreSQL, Redis and scheduled ingestion.
 - v0.3: Random Forest, LightGBM and XGBoost forecast correction; rolling-origin validation, calibration, uncertainty.
 - v0.4+: API persistence, MapLibre maps, ES/CA/EN/ZH, analytics dashboard and automated updates.
 - v2.0: verified end-to-end deployment and public release.
