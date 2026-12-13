@@ -1,0 +1,81 @@
+{
+  "kind": "retrospective_unverified",
+  "deployable": false,
+  "results": [
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 1,
+      "train_days": 561,
+      "test_days": 143,
+      "cutoff": "2025-08-11",
+      "baseline_mae": 1.9538461538461538,
+      "corrected_mae": 1.4600891811742747
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 2,
+      "train_days": 559,
+      "test_days": 143,
+      "cutoff": "2025-08-11",
+      "baseline_mae": 2.0552447552447553,
+      "corrected_mae": 1.4914044314504395
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 3,
+      "train_days": 558,
+      "test_days": 142,
+      "cutoff": "2025-08-12",
+      "baseline_mae": 2.1112676056338033,
+      "corrected_mae": 1.4860501870628124
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 4,
+      "train_days": 556,
+      "test_days": 142,
+      "cutoff": "2025-08-12",
+      "baseline_mae": 2.2232394366197177,
+      "corrected_mae": 1.71114606480584
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 5,
+      "train_days": 554,
+      "test_days": 142,
+      "cutoff": "2025-08-12",
+      "baseline_mae": 2.262676056338028,
+      "corrected_mae": 1.8408631407753162
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 6,
+      "train_days": 552,
+      "test_days": 142,
+      "cutoff": "2025-08-12",
+      "baseline_mae": 2.261971830985916,
+      "corrected_mae": 1.7712799846395593
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 7,
+      "train_days": 550,
+      "test_days": 142,
+      "cutoff": "2025-08-12",
+      "baseline_mae": 2.2330985915492954,
+      "corrected_mae": 2.049693432455334
+    }
+  ],
+  "requested_start": "2024-01-01",
+  "requested_end": "2025-12-31",
+  "timezone": "Europe/Madrid",
+  "latitude": 41.4183333333,
+  "longitude": 2.1241666667
+}

@@ -38,10 +38,10 @@ jobs:
       - run: pip install -r backend/requirements.txt -r ml/requirements.txt
       - run: |
           test -n "$AEMET_API_KEY" || { echo "Configure AEMET_API_KEY repository secret"; exit 1; }
-          python -m pipeline.research --station "$STATION" --latitude "$LATITUDE" --longitude "$LONGITUDE" --start "$START" --end "$END"
+          python -m pipeline.research --station "$STATION" --latitude "$LATITUDE" --longitude "$LONGITUDE" --start "$START" --end "$END" --compare
       - uses: actions/upload-artifact@v4
         with:
           name: retrospective-report
           path: data/research/report.json
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30

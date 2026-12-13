@@ -68,7 +68,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r backend/requirements-dev.txt -r ml/requirements.txt
-      - run: python -m pytest -q tests/test_ml_integration.py
+      - run: python -m pytest -q tests/test_ml_integration.py tests/test_research_compare.py
   spark-integration:
     runs-on: ubuntu-latest
     env:

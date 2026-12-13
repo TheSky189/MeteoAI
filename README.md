@@ -1,6 +1,6 @@
 # MeteoAI
 
-Independent open-source weather platform by TheSky189. **v1.0 Beta candidate preparation (not a production release).**
+Independent open-source weather platform by TheSky189. **v0.7.0 AI research preview (not a production release).**
 
 ## What works in this version
 - FastAPI endpoints for city search and current/daily/hourly numerical forecasts from Open-Meteo.
@@ -69,6 +69,9 @@ See [web documentation](docs/web.md) for favorites, interactive charts, localiza
 
 ## Beta readiness
 See [Beta checklist](docs/beta.md) for Windows deployment, real-data research and release gates. This is not a published Beta.
+
+## Real-data results
+See [first experiment](docs/research-first-run.md) and the website /research page. The expanded research workflow compares three ML libraries, simple bias correction and rain classification using separate chronological holdout data. No deployable model is produced.
 
 ## Roadmap
 - Remaining v0.2: live integration verification, historical daily training alignment and scalable ingestion.
