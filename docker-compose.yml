@@ -3,6 +3,10 @@ services:
     build: ./backend
     ports:
       - "127.0.0.1:8000:8000"
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - redis
   frontend:
     build: ./frontend
     environment:
@@ -11,3 +15,39 @@ services:
       - "127.0.0.1:3000:3000"
     depends_on:
       - backend
+  redis:
+    image: redis:7-alpine
+  postgres:
+    profiles: ["data"]
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: meteoai
+      POSTGRES_USER: meteoai
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U meteoai -d meteoai"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  worker:
+    profiles: ["data"]
+    build:
+      context: .
+      dockerfile: pipeline/Dockerfile
+    environment:
+      STATION_ID: ${STATION_ID:-}
+      STATION_LATITUDE: ${STATION_LATITUDE:-}
+      STATION_LONGITUDE: ${STATION_LONGITUDE:-}
+      AEMET_API_KEY: ${AEMET_API_KEY:-}
+      DATABASE_URL: ${DATABASE_URL:-}
+      COLLECTION_INTERVAL_SECONDS: ${COLLECTION_INTERVAL_SECONDS:-21600}
+    volumes:
+      - weather_data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  postgres_data:
+  weather_data:

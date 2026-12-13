@@ -1,0 +1,31 @@
+"""Opt-in local worker; independent failures do not stop future cycles."""
+import os
+import subprocess
+import sys
+import time
+
+def commands():
+    station=os.environ["STATION_ID"]
+    lat=os.environ["STATION_LATITUDE"]
+    lon=os.environ["STATION_LONGITUDE"]
+    result=[[sys.executable,"-m","pipeline.capture","--station",station,"--latitude",lat,"--longitude",lon]]
+    if os.getenv("AEMET_API_KEY"):
+        result.append([sys.executable,"-m","pipeline","--station",station])
+    if os.getenv("DATABASE_URL"):
+        result.append([sys.executable,"-m","pipeline.postgres"])
+    return result
+
+def main():
+    tasks=commands()
+    interval=int(os.getenv("COLLECTION_INTERVAL_SECONDS","21600"))
+    if interval<900:
+        raise ValueError("Collection interval must be at least 900 seconds")
+    while True:
+        for task in tasks:
+            try:
+                subprocess.run(task,check=True,timeout=3600)
+            except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
+                print(f"Collection failed: {task[2]}",flush=True)
+        time.sleep(interval)
+if __name__=="__main__":
+    main()

@@ -52,8 +52,11 @@ The [data pipeline](pipeline/README.md) supports incremental AEMET ingestion, va
 ## Forecast archive
 Capture real numerical forecasts and join them with later station observations using the [forecast archive guide](docs/forecast-data.md). This records retrieval timestamps, not inferred model issue times.
 
+## Optional data services
+See [data services](docs/data-services.md) for historical fixed-lead forecasts, PostgreSQL mirroring, Redis forecast caching, the collection worker and Spark Parquet export. The data profile is opt-in; live integration verification is pending.
+
 ## Roadmap
-- Remaining v0.2: archived model runs, Spark/Parquet, PostgreSQL, Redis and scheduled ingestion.
+- Remaining v0.2: live integration verification, historical daily training alignment and scalable ingestion.
 - v0.3: Random Forest, LightGBM and XGBoost forecast correction; rolling-origin validation, calibration, uncertainty.
 - v0.4+: API persistence, MapLibre maps, ES/CA/EN/ZH, analytics dashboard and automated updates.
 - v2.0: verified end-to-end deployment and public release.
