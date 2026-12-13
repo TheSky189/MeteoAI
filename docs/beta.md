@@ -17,3 +17,9 @@ Install backend and ML requirements locally. Set AEMET_API_KEY privately in your
 - Confirm map tiles, browser permissions, mobile layout and local deployment.
 - No AI skill claims without real independent evaluation. Keep baseline fallback.
 - Review provider licensing, dependency lockfiles, privacy, rate limiting, TLS and operational security before public hosting.
+
+## CI #10 findings
+Browser and dependency audit jobs passed. Docker images built but the first health request received curl exit 56 (connection reset) during startup. Compose now waits for service health, with bounded retries and a frontend-to-backend proxy smoke check. These changes require a fresh CI run before acceptance.
+
+## Real-data research workflow
+Set AEMET_API_KEY in repository Settings > Secrets and variables > Actions. In Actions select Real-data research and Run workflow, supplying verified station coordinates and an archive date range. Only the retrospective evaluation report is uploaded as a short-lived artifact. Do not enter credentials into workflow inputs. The report is explicitly non-deployable; prospective validation remains mandatory before enabling AI correction.

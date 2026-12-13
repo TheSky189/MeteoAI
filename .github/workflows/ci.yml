@@ -108,9 +108,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker compose config --quiet
-      - run: docker compose up --build -d
-      - run: curl --fail --retry 20 --retry-connrefused --retry-delay 3 http://127.0.0.1:8000/health
-      - run: curl --fail --retry 20 --retry-connrefused --retry-delay 3 http://127.0.0.1:3000/
+      - run: docker compose up --build -d --wait --wait-timeout 120
+      - run: curl --fail --show-error --retry 5 --retry-all-errors --retry-delay 2 --max-time 10 http://127.0.0.1:8000/health
+      - run: curl --fail --show-error --retry 5 --retry-all-errors --retry-delay 2 --max-time 10 http://127.0.0.1:3000/
+      - run: curl --fail --show-error http://127.0.0.1:3000/weather-api/ai/status
+      - if: always()
+        run: docker compose ps -a
       - if: always()
         run: docker compose logs
       - if: always()

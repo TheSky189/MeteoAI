@@ -1,0 +1,47 @@
+name: Real-data research
+on:
+  workflow_dispatch:
+    inputs:
+      station:
+        required: true
+        type: string
+      latitude:
+        required: true
+        type: string
+      longitude:
+        required: true
+        type: string
+      start:
+        required: true
+        type: string
+      end:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  retrospective:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
+      STATION: ${{ inputs.station }}
+      LATITUDE: ${{ inputs.latitude }}
+      LONGITUDE: ${{ inputs.longitude }}
+      START: ${{ inputs.start }}
+      END: ${{ inputs.end }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r backend/requirements.txt -r ml/requirements.txt
+      - run: |
+          test -n "$AEMET_API_KEY" || { echo "Configure AEMET_API_KEY repository secret"; exit 1; }
+          python -m pipeline.research --station "$STATION" --latitude "$LATITUDE" --longitude "$LONGITUDE" --start "$START" --end "$END"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retrospective-report
+          path: data/research/report.json
+          if-no-files-found: error
+          retention-days: 14
