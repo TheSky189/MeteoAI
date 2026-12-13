@@ -113,6 +113,9 @@ jobs:
       - run: curl --fail --show-error --retry 5 --retry-all-errors --retry-delay 2 --max-time 10 http://127.0.0.1:3000/
       - run: curl --fail --show-error http://127.0.0.1:3000/weather-api/ai/status
       - run: curl --fail --show-error http://127.0.0.1:3000/research
+      - run: curl --fail --show-error http://127.0.0.1:3000/monitor
+      - run: curl --fail --show-error http://127.0.0.1:3000/weather-api/monitor
+      - run: METEOAI_DOMAIN=weather.example.com docker compose -f docker-compose.yml -f compose.public.yml config --quiet
       - run: METEOAI_SHADOW_PATH=./data/models/test METEOAI_SHADOW_VERSION=test docker compose -f docker-compose.yml -f compose.shadow.yml --profile data config --quiet
       - if: always()
         run: docker compose ps -a

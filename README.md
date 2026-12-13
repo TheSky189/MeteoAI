@@ -58,3 +58,5 @@ See [dependency review](docs/dependency-review-beta2.md) and [optional public de
 
 ## Attribution and data
 Inspired by the earlier [P3 Meteo BigData academic project](https://github.com/TheSky189/PROJECT-PREDICCION-METEOROLOGICA) by Jiajiao Xu and Jordi Vidal. New implementation code. Data from [Open-Meteo](https://open-meteo.com/) and [AEMET OpenData](https://opendata.aemet.es/). Review provider licensing and usage terms before public or commercial deployment. Keep credentials in local environment or secret stores. MIT applies to repository code, not third-party data.
+
+Local collector operations: [monitor and recovery](docs/monitor.md), http://localhost:3000/monitor (local only).

@@ -7,7 +7,7 @@
     X-Frame-Options DENY
     -Server
   }
-  @private path /weather-api/ai/correct /weather-api/ai/correct/* /api/* /docs /openapi.json /redoc
+  @private path /monitor /monitor/* /weather-api/monitor /weather-api/monitor/* /weather-api/ai/correct /weather-api/ai/correct/* /api/* /docs /openapi.json /redoc
   respond @private 404
   reverse_proxy frontend:3000
 }

@@ -15,6 +15,9 @@ if public_mode:
 app.include_router(ai_router)
 from .map_weather import router as map_router
 app.include_router(map_router)
+if not public_mode:
+    from .monitor import router as monitor_router
+    app.include_router(monitor_router)
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search"
 

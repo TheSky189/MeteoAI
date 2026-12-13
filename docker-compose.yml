@@ -5,6 +5,9 @@ services:
       - "127.0.0.1:8000:8000"
     environment:
       REDIS_URL: redis://redis:6379/0
+      METEOAI_MONITOR_DIR: /app/collector-data
+    volumes:
+      - weather_data:/app/collector-data:ro
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).close()"]
       interval: 5s
@@ -63,6 +66,10 @@ services:
       AEMET_API_KEY: ${AEMET_API_KEY:-}
       DATABASE_URL: ${DATABASE_URL:-}
       COLLECTION_INTERVAL_SECONDS: ${COLLECTION_INTERVAL_SECONDS:-21600}
+      AEMET_MAX_BATCHES: ${AEMET_MAX_BATCHES:-24}
+      AEMET_HISTORY_START: ${AEMET_HISTORY_START:-2022-01-01}
+      BACKUP_ENABLED: ${BACKUP_ENABLED:-1}
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-7}
     volumes:
       - weather_data:/app/data
     depends_on:

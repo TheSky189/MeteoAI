@@ -2,6 +2,7 @@ services:
   backend:
     restart: unless-stopped
     ports: !reset []
+    volumes: !reset []
     environment:
       METEOAI_PUBLIC_MODE: "1"
     security_opt:

@@ -4,7 +4,7 @@ import os
 import subprocess
 import sys
 import time
-from datetime import datetime,timezone
+from datetime import datetime,timezone,timedelta
 from pathlib import Path
 
 def commands():
@@ -19,22 +19,26 @@ def commands():
     result.append([sys.executable,"-m","pipeline.prospective"])
     if os.getenv("DATABASE_URL"):
         result.append([sys.executable,"-m","pipeline.postgres"])
+    if os.getenv("BACKUP_ENABLED","1")=="1":
+        result.append([sys.executable,"-m","pipeline.auto_backup"])
     return result
 
 def utcnow():return datetime.now(timezone.utc).isoformat()
 
-def cycle(tasks,path=Path("data/collector-status.json"),run=subprocess.run):
+def cycle(tasks,path=Path("data/collector-status.json"),run=subprocess.run,interval=21600):
     status={"started_at":utcnow(),"tasks":[]}
     for task in tasks:
         item={"task":task[2],"started_at":utcnow(),"ok":False}
         try:
             run(task,check=True,timeout=3600)
             item["ok"]=True
-        except (subprocess.CalledProcessError,subprocess.TimeoutExpired,OSError):
+        except (subprocess.CalledProcessError,subprocess.TimeoutExpired,OSError) as exc:
+            item["error"]=type(exc).__name__
             print(f"Collection failed: {task[2]}",flush=True)
         item["finished_at"]=utcnow()
         status["tasks"].append(item)
     status["finished_at"]=utcnow()
+    status["next_scheduled_at"]=(datetime.fromisoformat(status["finished_at"])+timedelta(seconds=interval)).isoformat()
     status["ok"]=all(t["ok"] for t in status["tasks"])
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
     tmp=path.with_suffix(".tmp")
@@ -49,7 +53,7 @@ def main():
     if interval<900:
         raise ValueError("Collection interval must be at least 900 seconds")
     while True:
-        cycle(tasks)
+        cycle(tasks,interval=interval)
         time.sleep(interval)
 if __name__=="__main__":
     main()

@@ -1,0 +1,9 @@
+# Local collector monitoring
+Update the existing clone without deleting volumes:
+```powershell
+git pull origin main
+docker compose --profile data up --build -d
+```
+Open http://localhost:3000/monitor. The API at /weather-api/monitor reads the worker SQLite volume using a read-only mount and read-only connection. It reports per-station counts, min/max dates, gaps within the observed span, forecast snapshots, shadow counts, last completed cycle, task statuses and backup files. It is not a PostgreSQL health query or live worker heartbeat; a stale timestamp can mean the worker stopped. The page refreshes every 30 seconds. Public mode disables this API, removes the mount, and blocks the monitor page at Caddy.
+AEMET requests are spaced within one ingestion process, retried up to four attempts for transport failures, HTTP 408/429/5xx and equivalent API status. Retry-After is respected up to 120 seconds; longer waits end the cycle. No secrets or upstream URLs in error messages. Permanent authentication failures stop the batch loop. Recent seven days are refreshed; missing older dates from AEMET_HISTORY_START are scanned in 28-day batches, up to AEMET_MAX_BATCHES per cycle (default 24). Missing dates are not fabricated; persistently unavailable older dates can consume the batch budget. Do not start overlapping ingestion processes. Manual explicit --start/--end respects the batch limit; increase --max-batches if needed. AEMET may publish observations days late.
+Automatic daily SQLite snapshots default on, retaining seven dated copies in data/backups. Backups use SQLite online backup and integrity check, and are published via atomic rename. Same-day backups are not overwritten. These copies share the original volume, so copy off-host for disaster recovery. BACKUP_ENABLED=0 disables the scheduled step; BACKUP_KEEP_DAYS accepts 1–90. Never use docker compose down -v unless intending to delete all data.
