@@ -49,6 +49,9 @@ npm run build
 ## Historical observations
 The [data pipeline](pipeline/README.md) supports incremental AEMET ingestion, validation and SQLite storage. Set your own AEMET_API_KEY before running it. No live AEMET test has been performed yet.
 
+## Forecast archive
+Capture real numerical forecasts and join them with later station observations using the [forecast archive guide](docs/forecast-data.md). This records retrieval timestamps, not inferred model issue times.
+
 ## Roadmap
 - Remaining v0.2: archived model runs, Spark/Parquet, PostgreSQL, Redis and scheduled ingestion.
 - v0.3: Random Forest, LightGBM and XGBoost forecast correction; rolling-origin validation, calibration, uncertainty.
