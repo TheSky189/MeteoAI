@@ -18,8 +18,9 @@ def main():
         rows=[r for r in csv.DictReader(f) if (r["station"],r["source"],r["model"])==(a.station,a.source,a.model)]
     output=Path(a.out)/datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     output.mkdir(parents=True,exist_ok=False)
-    for target in ("max","min"):
-        report,model=train(rows,target)
+    from .rain import train_rain
+    for target in ("max","min","rain"):
+        report,model=train_rain(rows) if target == 'rain' else train(rows,target)
         if model is not None:
             joblib.dump(model,output/f"{target}.joblib")
         (output/f"{target}.json").write_text(json.dumps(report,indent=2),encoding="utf-8")

@@ -5,7 +5,10 @@ from fastapi import FastAPI, HTTPException, Query
 
 from .cache import key_for, cached, put
 
-app = FastAPI(title="MeteoAI", version="0.2.0")
+from .inference import router as ai_router
+
+app = FastAPI(title="MeteoAI", version="0.3.0")
+app.include_router(ai_router)
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search"
 

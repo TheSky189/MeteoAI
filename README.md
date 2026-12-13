@@ -58,6 +58,9 @@ See [data services](docs/data-services.md) for historical fixed-lead forecasts, 
 ## Experimental AI training
 See [AI training](docs/ai-training.md) for chronological Random Forest, XGBoost and LightGBM residual correction and baseline acceptance. No real-world trained model is shipped.
 
+## Experimental inference and rain calibration
+See [inference documentation](docs/ai-inference.md) for retrospective daily aggregation, calibrated rain probability and opt-in local model inference. No real-world trained model is shipped.
+
 ## Roadmap
 - Remaining v0.2: live integration verification, historical daily training alignment and scalable ingestion.
 - v0.3: Random Forest, LightGBM and XGBoost forecast correction; rolling-origin validation, calibration, uncertainty.
