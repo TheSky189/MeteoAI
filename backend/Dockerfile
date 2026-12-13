@@ -1,7 +1,8 @@
 FROM python:3.12-slim
 WORKDIR /app
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+ARG ENABLE_ML=0
+COPY requirements.txt requirements-ml.txt ./
+RUN if [ "$ENABLE_ML" = "1" ]; then apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/* && pip install --no-cache-dir -r requirements-ml.txt; else pip install --no-cache-dir -r requirements.txt; fi
 COPY app ./app
 RUN useradd --create-home appuser
 USER appuser

@@ -1,0 +1,14 @@
+services:
+  backend:
+    build:
+      args:
+        ENABLE_ML: "1"
+    environment:
+      METEOAI_MODEL_DIR: /models
+    volumes:
+      - "${METEOAI_ARTIFACT_PATH:?Set METEOAI_ARTIFACT_PATH to a trusted training output}:/models:ro"
+  worker:
+    profiles: ["data"]
+    build:
+      context: .
+      dockerfile: pipeline/Dockerfile

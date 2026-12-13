@@ -31,7 +31,10 @@ def correct(item: Input):
     used={}
     folder=os.getenv("METEOAI_MODEL_DIR")
     if folder:
-        import joblib
+        try:
+            import joblib
+        except ImportError:
+            return {"baseline":base,"corrected":result,"models_used":used,"kind":"baseline"}
         path=Path(folder)
         x=[[item.forecast_max,item.forecast_min,item.forecast_precipitation,item.rain_probability,item.lead_days]]
         for target in base:
