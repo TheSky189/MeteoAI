@@ -55,6 +55,9 @@ Capture real numerical forecasts and join them with later station observations u
 ## Optional data services
 See [data services](docs/data-services.md) for historical fixed-lead forecasts, PostgreSQL mirroring, Redis forecast caching, the collection worker and Spark Parquet export. The data profile is opt-in; live integration verification is pending.
 
+## Experimental AI training
+See [AI training](docs/ai-training.md) for chronological Random Forest, XGBoost and LightGBM residual correction and baseline acceptance. No real-world trained model is shipped.
+
 ## Roadmap
 - Remaining v0.2: live integration verification, historical daily training alignment and scalable ingestion.
 - v0.3: Random Forest, LightGBM and XGBoost forecast correction; rolling-origin validation, calibration, uncertainty.
