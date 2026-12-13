@@ -1,28 +1,27 @@
-# v1.0 Beta readiness
-Status: candidate only, not a released version.
-## Windows quick start
-Open Docker Desktop, then in CMD run:
-```cmd
-cd /d %USERPROFILE%
+# v1.0.0-beta.1 release candidate
+The public-facing forecast is numerical Open-Meteo data. Research pages show four historical experiments, not operational AI forecasts. No production model is approved or shipped. A release tag must point to a green CI commit and be explicitly created after validation.
+## Quick start
+Install Docker Desktop or Docker Engine with Compose v2.
+```sh
 git clone https://github.com/TheSky189/MeteoAI.git
 cd MeteoAI
-docker compose up --build
+docker compose up --build -d --wait --wait-timeout 120
+docker compose ps
 ```
-For an existing clone use git pull origin main instead of cloning again. Open http://localhost:3000 or http://localhost:8000/docs. Stop with Ctrl+C or docker compose down; avoid down -v if retaining data.
-## Research
-Install backend and ML requirements locally. Set AEMET_API_KEY privately in your shell. Run python -m pipeline.research with --station, --latitude, --longitude, --start, --end (at least 101 days), and optionally --model and --timezone. Use independently verified station coordinates and available archive dates. Reports are retrospective only, not deployable model artifacts. No real-data results have been produced by this commit.
+For an existing checkout run git pull origin main. Open http://localhost:3000, /research, and http://localhost:8000/docs. Stop with docker compose down. Do not remove volumes unless intending to delete archived data.
+## Continuous collection
+Copy .env.example to .env locally. Enter station 0200E, latitude 41.4183333333, longitude 2.1241666667 for Fabra, your own AEMET_API_KEY, a strong POSTGRES_PASSWORD and matching URL-encoded DATABASE_URL. Never commit .env. GitHub Secrets are not automatically available on the host.
+```sh
+docker compose --profile data up --build -d --wait --wait-timeout 120
+docker compose logs -f worker
+docker compose exec worker python -m pipeline.prospective
+```
+The worker defaults to six-hour cycles and persists SQLite in weather_data; PostgreSQL mirrors the existing ingestion tables, not shadow predictions. The host must remain running. No scheduled cloud collection is enabled. Back up weather_data securely. A data profile start is not proof of successful external collection; inspect worker logs and report sample counts.
+## Shadow testing
+See [shadow guide](shadow.md). Only locally trusted versioned candidates, never the retrospective reports, are eligible. No automatic production approval.
 ## Release gates
-- Green unit, service, ML, Spark, browser, dependency audit and Docker smoke CI.
-- Manual live provider checks including AEMET and Previous Runs.
-- Confirm map tiles, browser permissions, mobile layout and local deployment.
-- No AI skill claims without real independent evaluation. Keep baseline fallback.
-- Review provider licensing, dependency lockfiles, privacy, rate limiting, TLS and operational security before public hosting.
-
-## CI #10 findings
-Browser and dependency audit jobs passed. Docker images built but the first health request received curl exit 56 (connection reset) during startup. Compose now waits for service health, with bounded retries and a frontend-to-backend proxy smoke check. These changes require a fresh CI run before acceptance.
-
-## Real-data research workflow
-Set AEMET_API_KEY in repository Settings > Secrets and variables > Actions. In Actions select Real-data research and Run workflow, supplying verified station coordinates and an archive date range. Only the retrospective evaluation report is uploaded as a short-lived artifact. Do not enter credentials into workflow inputs. The report is explicitly non-deployable; prospective validation remains mandatory before enabling AI correction.
-
-## Deployment preflight
-For the ML overlay, set STATION_ID, STATION_LATITUDE and STATION_LONGITUDE to the verified training station, and METEOAI_ARTIFACT_PATH to a trusted artifact directory. The location API refuses stale snapshots crossing local midnight and returns the target date. The default stack remains numerical-only. For a local deployment check use docker compose up --build -d --wait --wait-timeout 120, followed by docker compose ps and curl http://localhost:3000/weather-api/ai/status. A green check does not verify external weather providers or model skill.
+- Verify green CI for the exact release commit: unit/API, browser, ML, Spark, services, dependency audit and Docker smoke.
+- Verify research report source, no secret leakage, and numerical fallback.
+- Manually test mobile UI, map and GPS, live provider availability, and persistent worker.
+- Review licensing, privacy, rate limiting, TLS, backups and dependency reproducibility before internet-facing hosting. Local ports remain bound to loopback.
+- Production AI separately requires fresh matched prospective evidence and explicit approval. Historical interval coverage is not a guaranteed future probability.

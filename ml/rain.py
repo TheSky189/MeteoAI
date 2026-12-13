@@ -40,5 +40,5 @@ def train_rain(rows):
     actual=[r["y"] for r in test]
     baseline=brier_score_loss(actual,[r["x"][3] for r in test])
     corrected=brier_score_loss(actual,calibration.predict(model.predict_proba([r["x"] for r in test])[:,1]))
-    report={"target":"rain","threshold_mm":.1,"baseline_brier":float(baseline),"corrected_brier":float(corrected),"selected":"calibrated_logistic" if corrected<baseline else "baseline","station":data[0]["station"],"source":data[0]["source"],"model":data[0]["model"],"count":len(test)}
+    report={"target":"rain","threshold_mm":.1,"baseline_brier":float(baseline),"corrected_brier":float(corrected),"selected":"calibrated_logistic" if corrected<baseline else "baseline","station":data[0]["station"],"source":data[0]["source"],"model":data[0]["model"],"count":len(test),"holdout_end":str(max(r["day"] for r in test))}
     return report, (model,calibration) if corrected<baseline else None

@@ -1,42 +1,41 @@
 # MeteoAI
 
-Independent open-source weather platform by TheSky189. **v0.9.0 independent holdout and model governance preview (not a production release).**
+Independent open-source weather and AI research platform by TheSky189. **v1.0.0-beta.1 candidate — not yet a tagged release.**
 
-## What works in this version
-- FastAPI endpoints for city search and current/daily/hourly numerical forecasts from Open-Meteo.
-- Responsive ES/CA/EN/ZH Next.js dashboard, city search and 7/14-day outlook, 24-hour timeline, geolocation and weather details.
-- Forecast-source attribution, retrieval timestamp and error handling.
-- Leakage-aware evaluation primitives and deterministic unit tests.
-- Docker Compose and CI configuration.
+## Features
+- ES/CA/EN/ZH weather dashboard, city search, favorites, geolocation, hourly and 7/14-day numerical forecasts.
+- Interactive weather charts and MapLibre location/weather grid (not radar).
+- FastAPI, Redis caching, SQLite observation and forecast archives, optional PostgreSQL mirroring and Spark export.
+- Four real-data retrospective experiments using AEMET and Open-Meteo, with Random Forest, XGBoost, LightGBM, simple baselines, temporal validation and probability calibration.
+- Opt-in continuous collection, versioned candidate manifests, experimental shadow predictions and paired prospective scoring.
 
-No proprietary AI forecast is generated yet. Open-Meteo output is numerical forecast data, not official AEMET alerts.
+The public forecast remains Open-Meteo numerical output. No production AI model is shipped or approved. This is not an official weather alert service.
 
 ## Quick start
-Install Docker with Compose, then run:
+Install Docker with Compose v2.
 ```sh
-docker compose up --build
+git clone https://github.com/TheSky189/MeteoAI.git
+cd MeteoAI
+docker compose up --build -d --wait --wait-timeout 120
 ```
-Web: http://localhost:3000 · API docs: http://localhost:8000/docs
+Web: http://localhost:3000 · Research: http://localhost:3000/research · API: http://localhost:8000/docs
 
-For local development use Python 3.12 and Node 22:
-```sh
-cd backend
-python -m venv .venv
-# macOS/Linux: source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install -r requirements-dev.txt
-python -m uvicorn app.main:app --reload
-```
-In another terminal:
-```sh
-cd frontend
-npm install
-npm run dev
-```
+For existing clones run git pull origin main first. See [Beta deployment checklist](docs/beta.md) for Windows, persistent collection and optional data services.
 
-## Tests
-From repository root after installing backend dev requirements:
+## Research evidence
+| Run | Scope | Report |
+| --- | --- | --- |
+| 1 | Daily maximum temperature | [JSON](frontend/app/research/first-report.json) |
+| 2 | Three targets, three ML algorithms | [JSON](frontend/app/research/second-report.json) |
+| 3 | Calibration and intervals | [JSON](frontend/app/research/third-report.json) |
+| 4 | New 2026 calendar holdout | [JSON](frontend/app/research/fourth-report.json) |
+
+Fourth run: mean across seven lead times, maximum MAE 1.732 vs 2.643°C, minimum MAE 1.316 vs 1.491°C, rain Brier 0.1594 vs climatology 0.1804. Retrospective only, Fabra station, not deployable. Interval coverage below 90% on average; historical archive lacks provider rain probabilities. See [methods and limitations](docs/research-fourth-run.md).
+
+## Development and testing
+Python 3.12 and Node 22.
 ```sh
+python -m pip install -r backend/requirements-dev.txt
 python -m pytest -q tests
 cd backend
 python -m pytest -q tests
@@ -44,48 +43,15 @@ cd ../frontend
 npm install
 npm run typecheck
 npm run build
+npx playwright install chromium
+npm run test:e2e
 ```
+CI additionally tests real ML libraries, PostgreSQL/Redis, Spark, Docker health and dependencies. See Actions for current results. The latest candidate is not considered verified until its own CI passes.
 
-## Historical observations
-The [data pipeline](pipeline/README.md) supports incremental AEMET ingestion, validation and SQLite storage. Set your own AEMET_API_KEY before running it. No live AEMET test has been performed yet.
-
-## Forecast archive
-Capture real numerical forecasts and join them with later station observations using the [forecast archive guide](docs/forecast-data.md). This records retrieval timestamps, not inferred model issue times.
-
-## Optional data services
-See [data services](docs/data-services.md) for historical fixed-lead forecasts, PostgreSQL mirroring, Redis forecast caching, the collection worker and Spark Parquet export. The data profile is opt-in; live integration verification is pending.
-
-## Experimental AI training
-See [AI training](docs/ai-training.md) for chronological Random Forest, XGBoost and LightGBM residual correction and baseline acceptance. No real-world trained model is shipped.
-
-## Experimental inference and rain calibration
-See [inference documentation](docs/ai-inference.md) for retrospective daily aggregation, calibrated rain probability and opt-in local model inference. No real-world trained model is shipped.
-
-## Model deployment
-See [collection and deployment](docs/deployment-ml.md) for the opt-in ML Docker image, prospective dataset export and integration tests.
-
-## Web dashboard
-See [web documentation](docs/web.md) for favorites, interactive charts, localization, and the MapLibre location map. Actual ML library and Spark integration checks are configured in CI; live data training remains pending.
-
-## Beta readiness
-See [Beta checklist](docs/beta.md) for Windows deployment, real-data research and release gates. This is not a published Beta.
-
-## Real-data results
-See [first experiment](docs/research-first-run.md) and the website /research page. The expanded research workflow compares three ML libraries, simple bias correction and rain classification using separate chronological holdout data. No deployable model is produced.
-
-## Calibration research
-See [second experiment](docs/research-second-run.md) for archived multi-model results and the v3 protocol. The continuous data worker now scores genuinely archived numerical forecasts after observations arrive. No prospective AI scores or deployable calibrated models are claimed.
-
-## Independent holdout and model governance
-See [third experiment and v4 protocol](docs/research-third-run.md). The next run uses a new calendar holdout; the historical reports remain non-deployable. Model artifacts require an explicit local approval gate and digest verification. A continuously running data worker is still required for prospective evaluation.
-
-## Roadmap
-- Remaining v0.2: live integration verification, historical daily training alignment and scalable ingestion.
-- v0.3: Random Forest, LightGBM and XGBoost forecast correction; rolling-origin validation, calibration, uncertainty.
-- v0.4+: API persistence, MapLibre maps, ES/CA/EN/ZH, analytics dashboard and automated updates.
-- v2.0: verified end-to-end deployment and public release.
+## Documentation
+- [Data pipeline](pipeline/README.md), [forecast archive](docs/forecast-data.md), [data services](docs/data-services.md)
+- [Research protocol](docs/research-third-run.md), [fourth experiment](docs/research-fourth-run.md)
+- [Local ML deployment](docs/deployment-ml.md), [shadow validation](docs/shadow.md), [Beta deployment](docs/beta.md)
 
 ## Attribution and data
-Inspired by the earlier [P3 Meteo BigData academic project](https://github.com/TheSky189/PROJECT-PREDICCION-METEOROLOGICA) by Jiajiao Xu and Jordi Vidal. This repository starts with new implementation code. Data from [Open-Meteo](https://open-meteo.com/); review provider usage terms before commercial deployment. Keep API keys in local environment or secret stores.
-
-MIT license applies to repository code, not third-party data.
+Inspired by the earlier [P3 Meteo BigData academic project](https://github.com/TheSky189/PROJECT-PREDICCION-METEOROLOGICA) by Jiajiao Xu and Jordi Vidal. New implementation code. Data from [Open-Meteo](https://open-meteo.com/) and [AEMET OpenData](https://opendata.aemet.es/). Review provider licensing and usage terms before public or commercial deployment. Keep credentials in local environment or secret stores. MIT applies to repository code, not third-party data.

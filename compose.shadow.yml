@@ -1,0 +1,10 @@
+services:
+  worker:
+    build:
+      args:
+        ENABLE_SHADOW: "1"
+    environment:
+      METEOAI_SHADOW_DIR: /shadow-models
+      METEOAI_SHADOW_VERSION: ${METEOAI_SHADOW_VERSION:?Set trusted candidate version}
+    volumes:
+      - "${METEOAI_SHADOW_PATH:?Set trusted candidate directory}:/shadow-models:ro"

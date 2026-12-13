@@ -1,4 +1,6 @@
 import argparse
+import os
+from datetime import datetime,timezone
 from contextlib import closing
 import httpx
 from .store import connect
@@ -15,5 +17,10 @@ def main():
         rows=capture(client,args.station,args.latitude,args.longitude)
         save_forecasts(conn,rows)
         print(f"Captured {len(rows)} daily forecasts")
+        folder=os.getenv("METEOAI_SHADOW_DIR")
+        if folder:
+            from .shadow import load_candidate,record
+            count=record(conn,rows,load_candidate(folder),datetime.now(timezone.utc))
+            print(f"Archived {count} experimental shadow predictions")
 if __name__=="__main__":
     main()

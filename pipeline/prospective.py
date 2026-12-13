@@ -44,8 +44,14 @@ def main():
     a=p.parse_args()
     with closing(connect(a.db)) as conn:
         exists=conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='forecast_snapshots'").fetchone()
-        report=evaluate(conn,datetime.now(timezone.utc)) if exists else {"kind":"prospective_numerical_baseline","results":[],"note":"No snapshots yet"}
+        as_of=datetime.now(timezone.utc)
+        report=evaluate(conn,as_of) if exists else {"kind":"prospective_numerical_baseline","results":[],"note":"No snapshots yet"}
+        from .shadow import evaluate as shadow_evaluate
+        report["shadow_results"]=shadow_evaluate(conn,as_of)
+        report["shadow_note"]="Paired experimental predictions only; no automatic production approval. Rain event definition may differ from provider probability."
     path=Path(a.out);path.parent.mkdir(parents=True,exist_ok=True)
-    path.write_text(json.dumps(report,indent=2),encoding="utf-8")
+    tmp=path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(report,indent=2),encoding="utf-8")
+    tmp.replace(path)
     print(json.dumps(report,indent=2))
 if __name__=="__main__":main()
