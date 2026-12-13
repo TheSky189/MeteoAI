@@ -25,8 +25,10 @@ def main():
         raise ValueError("Collection interval must be at least 900 seconds")
     while True:
         for task in tasks:
+            print(f"Starting collection task: {task[2]}",flush=True)
             try:
                 subprocess.run(task,check=True,timeout=3600)
+                print(f"Completed collection task: {task[2]}",flush=True)
             except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
                 print(f"Collection failed: {task[2]}",flush=True)
         time.sleep(interval)

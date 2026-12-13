@@ -51,6 +51,7 @@ services:
       timeout: 5s
       retries: 12
   worker:
+    restart: unless-stopped
     profiles: ["data"]
     build:
       context: .

@@ -4,6 +4,7 @@ import math
 import os
 from pathlib import Path
 from pydantic import BaseModel, Field
+from .model_gate import approved
 from fastapi import APIRouter, HTTPException
 
 router=APIRouter(prefix="/api/v1/ai",tags=["AI"])
@@ -20,7 +21,8 @@ class Input(BaseModel):
 
 @router.get("/status")
 def status():
-    return {"configured":bool(os.getenv("METEOAI_MODEL_DIR")),"kind":"experimental_local_artifacts"}
+    folder=os.getenv("METEOAI_MODEL_DIR")
+    return {"configured":bool(folder),"approved":bool(folder and approved(folder)),"kind":"experimental_local_artifacts"}
 
 @router.post("/correct")
 def correct(item: Input):
@@ -30,7 +32,7 @@ def correct(item: Input):
     result=dict(base)
     used={}
     folder=os.getenv("METEOAI_MODEL_DIR")
-    if folder:
+    if folder and approved(folder):
         try:
             import joblib
         except ImportError:

@@ -16,7 +16,9 @@ def main():
     a=p.parse_args()
     with open(a.dataset,encoding="utf-8",newline="") as f:
         rows=[r for r in csv.DictReader(f) if (r["station"],r["source"],r["model"])==(a.station,a.source,a.model)]
-    output=Path(a.out)/datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    version=datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    final=Path(a.out)/version
+    output=Path(a.out)/("."+version+".tmp")
     output.mkdir(parents=True,exist_ok=False)
     from .rain import train_rain
     for target in ("max","min","rain"):
@@ -25,5 +27,8 @@ def main():
             joblib.dump(model,output/f"{target}.joblib")
         (output/f"{target}.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
         print(json.dumps(report,indent=2))
+    from .registry import write_manifest
+    write_manifest(output,a.dataset,version)
+    output.rename(final)
 if __name__=="__main__":
     main()
