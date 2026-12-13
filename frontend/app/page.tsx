@@ -3,6 +3,7 @@ import {useEffect,useState} from "react";
 import dynamic from "next/dynamic";
 import {translate,locales,type Lang} from "./i18n";
 import WeatherChart from "./weather-chart";
+import AIComparison from "./ai-comparison";
 const WeatherMap=dynamic(()=>import("./weather-map"),{ssr:false});
 type City={id?:number;name:string;latitude:number;longitude:number;country?:string};
 type Series={time:string[];[key:string]:(string|number|null)[]};
@@ -42,6 +43,6 @@ export default function Home(){
  {forecast&&<><section className="metrics">{[[t(17),fmt(c?.relative_humidity_2m,"%")],[t(18),fmt(c?.wind_speed_10m," km/h")],[t(19),fmt(d?.uv_index_max?.[0])],[t(20),fmt(d?.precipitation_sum?.[0]," mm")],[t(21),String(d?.sunrise?.[0]??"—").split("T").pop()],[t(22),String(d?.sunset?.[0]??"—").split("T").pop()]].map(([label,value])=><article className="panel" key={label}><p className="muted">{label}</p><strong>{value}</strong></article>)}</section>
  <section className="section"><h2>{t(23)}</h2><div className="hourly">{hours.map(({t,i})=><article key={t} className="panel"><p>{t.slice(11,16)}</p><span aria-hidden>{weather(h?.weather_code?.[i])[0]}</span><strong>{fmt(h?.temperature_2m?.[i],"°")}</strong><small>💧 {fmt(h?.precipitation_probability?.[i],"%")}</small></article>)}</div></section>
  <WeatherChart points={hours.map(({t,i})=>({time:t,temperature:typeof h?.temperature_2m?.[i]==="number"?Number(h.temperature_2m[i]):null,probability:typeof h?.precipitation_probability?.[i]==="number"?Number(h.precipitation_probability[i]):null}))} labels={{title:t(44),temp:t(45),rain:t(46),select:t(48)}}/><section className="section"><div className="hero-top"><h2>{t(24)}</h2><div className="toggle">{[7,14].map(n=><button key={n} aria-pressed={days===n} onClick={()=>setDays(n)}>{n} {t(25)}</button>)}</div></div><div className="daily">{d?.time.map((t,i)=><article className="panel day" key={t}><p>{dayLabel(t,lang)}</p><span aria-hidden>{weather(d.weather_code?.[i])[0]}</span><strong>{fmt(d.temperature_2m_max?.[i],"°")} / {fmt(d.temperature_2m_min?.[i],"°")}</strong><small>{fmt(d.precipitation_probability_max?.[i] , "%")} {translate(lang,26)} · {fmt(d.precipitation_sum?.[i]," mm")}</small></article>)}</div></section></>}
- <section className="section panel"><h2>{t(43)}</h2><WeatherMap latitude={city.latitude} longitude={city.longitude} label={t(50)} errorLabel={t(49)}/></section><section className="section panel"><p className="eyebrow">METEOAI LAB</p><h2>{t(27)}</h2><p>{ai===true?t(28):ai===false?t(29):t(30)}</p></section>
- <footer>{t(31)}: <a href="https://open-meteo.com/">Open-Meteo</a> · {t(32)}</footer></main>
+ <section className="section panel"><h2>{t(43)}</h2><WeatherMap key={city.latitude+":"+city.longitude} lang={lang} latitude={city.latitude} longitude={city.longitude} label={t(50)} errorLabel={t(49)}/></section><section className="section panel"><p className="eyebrow">METEOAI LAB</p><h2>{t(27)}</h2><p>{ai===true?t(28):ai===false?t(29):t(30)}</p></section>
+ <AIComparison key={city.latitude+":"+city.longitude} latitude={city.latitude} longitude={city.longitude} lang={lang}/><footer>{t(31)}: <a href="https://open-meteo.com/">Open-Meteo</a> · {t(32)}</footer></main>
 }

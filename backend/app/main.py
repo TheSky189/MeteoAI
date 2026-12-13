@@ -7,8 +7,10 @@ from .cache import key_for, cached, put
 
 from .inference import router as ai_router
 
-app = FastAPI(title="MeteoAI", version="0.3.0")
+app = FastAPI(title="MeteoAI", version="0.6.0")
 app.include_router(ai_router)
+from .map_weather import router as map_router
+app.include_router(map_router)
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search"
 
@@ -56,3 +58,23 @@ async def forecast(latitude: float = Query(ge=-90, le=90),
 
     await put(key, result)
     return result
+
+@app.get("/api/v1/ai/location")
+async def location_ai(latitude:float=Query(ge=-90,le=90),longitude:float=Query(ge=-180,le=180)):
+    from .inference import Input,correct
+    from starlette.concurrency import run_in_threadpool
+    try:
+        station=os.environ["METEOAI_STATION_ID"]
+        lat=float(os.environ["METEOAI_STATION_LATITUDE"])
+        lon=float(os.environ["METEOAI_STATION_LONGITUDE"])
+        if not station or not -90<=lat<=90 or not -180<=lon<=180 or abs(latitude-lat)>.01 or abs(longitude-lon)>.01:
+            raise ValueError()
+    except (KeyError,ValueError):
+        raise HTTPException(404,"No configured station") from None
+    response=await forecast(lat,lon,7)
+    d=response["data"]["daily"]
+    try:
+        item=Input(station=station,forecast_max=d["temperature_2m_max"][1],forecast_min=d["temperature_2m_min"][1],forecast_precipitation=d["precipitation_sum"][1],rain_probability=d["precipitation_probability_max"][1]/100,lead_days=1)
+    except (KeyError,IndexError,TypeError,ValueError):
+        raise HTTPException(502,"Incomplete model input") from None
+    return await run_in_threadpool(correct,item)
