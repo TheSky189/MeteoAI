@@ -5,6 +5,9 @@ services:
         ENABLE_ML: "1"
     environment:
       METEOAI_MODEL_DIR: /models
+      METEOAI_STATION_ID: ${STATION_ID:-}
+      METEOAI_STATION_LATITUDE: ${STATION_LATITUDE:-}
+      METEOAI_STATION_LONGITUDE: ${STATION_LONGITUDE:-}
     volumes:
       - "${METEOAI_ARTIFACT_PATH:?Set METEOAI_ARTIFACT_PATH to a trusted training output}:/models:ro"
   worker:

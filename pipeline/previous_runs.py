@@ -17,7 +17,10 @@ def parse(payload, station, model, leads):
         if any(len(s)!=len(times) for s in series):
             raise ValueError("Invalid series length")
         for t,temp,rain in zip(times,*series):
-            valid=datetime.fromisoformat(t).replace(tzinfo=timezone.utc)
+            valid=datetime.fromisoformat(t)
+            if valid.utcoffset() is not None and valid.utcoffset().total_seconds()!=0:
+                raise ValueError("Expected UTC timestamp")
+            valid=valid.replace(tzinfo=timezone.utc)
             if any(v is not None and (not isinstance(v,(int,float)) or not isfinite(v)) for v in (temp,rain)):
                 raise ValueError("Invalid value")
             if rain is not None and rain<0:

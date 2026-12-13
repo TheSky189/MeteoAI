@@ -8,6 +8,8 @@ def commands():
     station=os.environ["STATION_ID"]
     lat=os.environ["STATION_LATITUDE"]
     lon=os.environ["STATION_LONGITUDE"]
+    if not station.isalnum() or not -90<=float(lat)<=90 or not -180<=float(lon)<=180:
+        raise ValueError("Configure a valid station and coordinates")
     result=[[sys.executable,"-m","pipeline.capture","--station",station,"--latitude",lat,"--longitude",lon]]
     if os.getenv("AEMET_API_KEY"):
         result.append([sys.executable,"-m","pipeline","--station",station])

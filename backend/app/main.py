@@ -74,7 +74,21 @@ async def location_ai(latitude:float=Query(ge=-90,le=90),longitude:float=Query(g
     response=await forecast(lat,lon,7)
     d=response["data"]["daily"]
     try:
+        if len(d["time"])<2 or item_day_invalid(d["time"][1],response["retrieved_at"],response["data"]["timezone"]):
+            raise ValueError("Stale forecast")
         item=Input(station=station,forecast_max=d["temperature_2m_max"][1],forecast_min=d["temperature_2m_min"][1],forecast_precipitation=d["precipitation_sum"][1],rain_probability=d["precipitation_probability_max"][1]/100,lead_days=1)
     except (KeyError,IndexError,TypeError,ValueError):
         raise HTTPException(502,"Incomplete model input") from None
-    return await run_in_threadpool(correct,item)
+    result=await run_in_threadpool(correct,item)
+    return {**result,"station":station,"valid_day":d["time"][1],"lead_days":1,"retrieved_at":response["retrieved_at"]}
+
+def item_day_invalid(day, retrieved_at, zone):
+    from datetime import date,timedelta
+    from zoneinfo import ZoneInfo
+    try:
+        # Cached snapshots crossing local midnight must not masquerade as tomorrow.
+        retrieved=datetime.fromisoformat(retrieved_at).astimezone(ZoneInfo(zone)).date()
+        today=datetime.now(timezone.utc).astimezone(ZoneInfo(zone)).date()
+        return retrieved!=today or date.fromisoformat(day)!=today+timedelta(days=1)
+    except (ValueError,TypeError,KeyError):
+        return True
