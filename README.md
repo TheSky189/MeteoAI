@@ -1,10 +1,10 @@
 # MeteoAI
 
-Independent open-source weather platform by TheSky189. **v0.4.0 dashboard and model deployment preview (not a production release).**
+Independent open-source weather platform by TheSky189. **v0.5.0 multilingual dashboard preview (not a production release).**
 
 ## What works in this version
 - FastAPI endpoints for city search and current/daily/hourly numerical forecasts from Open-Meteo.
-- Responsive Spanish Next.js dashboard, city search and 7/14-day outlook, 24-hour timeline, geolocation and weather details.
+- Responsive ES/CA/EN/ZH Next.js dashboard, city search and 7/14-day outlook, 24-hour timeline, geolocation and weather details.
 - Forecast-source attribution, retrieval timestamp and error handling.
 - Leakage-aware evaluation primitives and deterministic unit tests.
 - Docker Compose and CI configuration.
@@ -63,6 +63,9 @@ See [inference documentation](docs/ai-inference.md) for retrospective daily aggr
 
 ## Model deployment
 See [collection and deployment](docs/deployment-ml.md) for the opt-in ML Docker image, prospective dataset export and integration tests.
+
+## Web dashboard
+See [web documentation](docs/web.md) for favorites, interactive charts, localization, and the MapLibre location map. Actual ML library and Spark integration checks are configured in CI; live data training remains pending.
 
 ## Roadmap
 - Remaining v0.2: live integration verification, historical daily training alignment and scalable ingestion.

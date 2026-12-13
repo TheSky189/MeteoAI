@@ -24,7 +24,14 @@ def save(conn, rows):
         temp_max=excluded.temp_max,temp_mean=excluded.temp_mean,
         precipitation=excluded.precipitation,humidity=excluded.humidity,
         precipitation_trace=excluded.precipitation_trace,source=excluded.source,
-        retrieved_at=excluded.retrieved_at""", values)
+        retrieved_at=excluded.retrieved_at
+        WHERE observations.temp_min IS NOT excluded.temp_min
+        OR observations.temp_max IS NOT excluded.temp_max
+        OR observations.temp_mean IS NOT excluded.temp_mean
+        OR observations.precipitation IS NOT excluded.precipitation
+        OR observations.humidity IS NOT excluded.humidity
+        OR observations.precipitation_trace IS NOT excluded.precipitation_trace
+        OR observations.source IS NOT excluded.source""", values)
     return len(values)
 
 def latest(conn, station):
