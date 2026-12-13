@@ -1,6 +1,6 @@
 # MeteoAI
 
-Independent open-source weather and AI research platform by TheSky189. **v1.0.0-beta.1 candidate — not yet a tagged release.**
+Independent open-source weather and AI research platform by TheSky189. **[v1.0.0-beta.1](https://github.com/TheSky189/MeteoAI/releases/tag/v1.0.0-beta.1) — published pre-release, December 13, 2026.**
 
 ## Features
 - ES/CA/EN/ZH weather dashboard, city search, favorites, geolocation, hourly and 7/14-day numerical forecasts.
@@ -46,7 +46,7 @@ npm run build
 npx playwright install chromium
 npm run test:e2e
 ```
-CI additionally tests real ML libraries, PostgreSQL/Redis, Spark, Docker health and dependencies. See Actions for current results. The latest candidate is not considered verified until its own CI passes.
+CI additionally tests real ML libraries, PostgreSQL/Redis, Spark, Docker health and dependencies. See Actions for current results. The beta release commit passed all seven CI jobs ([CI #62](https://github.com/TheSky189/MeteoAI/actions/runs/49060491505), [CI #63](https://github.com/TheSky189/MeteoAI/actions/runs/49060893225)). See [release notes](docs/releases/v1.0.0-beta.1.md).
 
 ## Documentation
 - [Data pipeline](pipeline/README.md), [forecast archive](docs/forecast-data.md), [data services](docs/data-services.md)

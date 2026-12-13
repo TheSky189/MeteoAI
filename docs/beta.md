@@ -1,5 +1,5 @@
-# v1.0.0-beta.1 release candidate
-The public-facing forecast is numerical Open-Meteo data. Research pages show four historical experiments, not operational AI forecasts. No production model is approved or shipped. A release tag must point to a green CI commit and be explicitly created after validation.
+# v1.0.0-beta.1 pre-release
+The public-facing forecast is numerical Open-Meteo data. Research pages show four historical experiments, not operational AI forecasts. No production model is approved or shipped. The beta was published on 2026-12-13 at commit 4dcd05b14a5152375023cb581176cf34678544ef after successful CI. Future release tags must point to a green CI commit.
 ## Quick start
 Install Docker Desktop or Docker Engine with Compose v2.
 ```sh
