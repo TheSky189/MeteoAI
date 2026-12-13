@@ -1,8 +1,11 @@
-"""Opt-in local worker; independent failures do not stop future cycles."""
+"""Periodic collector with durable cycle status and independent task failures."""
+import json
 import os
 import subprocess
 import sys
 import time
+from datetime import datetime,timezone
+from pathlib import Path
 
 def commands():
     station=os.environ["STATION_ID"]
@@ -18,19 +21,35 @@ def commands():
         result.append([sys.executable,"-m","pipeline.postgres"])
     return result
 
+def utcnow():return datetime.now(timezone.utc).isoformat()
+
+def cycle(tasks,path=Path("data/collector-status.json"),run=subprocess.run):
+    status={"started_at":utcnow(),"tasks":[]}
+    for task in tasks:
+        item={"task":task[2],"started_at":utcnow(),"ok":False}
+        try:
+            run(task,check=True,timeout=3600)
+            item["ok"]=True
+        except (subprocess.CalledProcessError,subprocess.TimeoutExpired,OSError):
+            print(f"Collection failed: {task[2]}",flush=True)
+        item["finished_at"]=utcnow()
+        status["tasks"].append(item)
+    status["finished_at"]=utcnow()
+    status["ok"]=all(t["ok"] for t in status["tasks"])
+    path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
+    tmp=path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(status,indent=2),encoding="utf-8")
+    tmp.replace(path)
+    print(json.dumps(status),flush=True)
+    return status
+
 def main():
     tasks=commands()
     interval=int(os.getenv("COLLECTION_INTERVAL_SECONDS","21600"))
     if interval<900:
         raise ValueError("Collection interval must be at least 900 seconds")
     while True:
-        for task in tasks:
-            print(f"Starting collection task: {task[2]}",flush=True)
-            try:
-                subprocess.run(task,check=True,timeout=3600)
-                print(f"Completed collection task: {task[2]}",flush=True)
-            except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
-                print(f"Collection failed: {task[2]}",flush=True)
+        cycle(tasks)
         time.sleep(interval)
 if __name__=="__main__":
     main()

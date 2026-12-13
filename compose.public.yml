@@ -1,0 +1,35 @@
+services:
+  backend:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      METEOAI_PUBLIC_MODE: "1"
+    security_opt:
+      - no-new-privileges:true
+  frontend:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      NEXT_TELEMETRY_DISABLED: "1"
+    security_opt:
+      - no-new-privileges:true
+  redis:
+    restart: unless-stopped
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      METEOAI_DOMAIN: ${METEOAI_DOMAIN:?Set your public hostname}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      frontend:
+        condition: service_healthy
+volumes:
+  caddy_data:
+  caddy_config:

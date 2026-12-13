@@ -7,7 +7,11 @@ from .cache import key_for, cached, put
 
 from .inference import router as ai_router
 
-app = FastAPI(title="MeteoAI", version="0.6.0")
+public_mode=os.getenv("METEOAI_PUBLIC_MODE")=="1"
+app = FastAPI(title="MeteoAI", version="1.0.0-beta.2",docs_url=None if public_mode else "/docs",redoc_url=None if public_mode else "/redoc",openapi_url=None if public_mode else "/openapi.json")
+if public_mode:
+    from .public_guard import PublicGuard
+    app.add_middleware(PublicGuard)
 app.include_router(ai_router)
 from .map_weather import router as map_router
 app.include_router(map_router)

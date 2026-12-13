@@ -37,8 +37,8 @@ jobs:
       END: ${{ inputs.end }}
       HOLDOUT: ${{ inputs.holdout_start }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: pip install -r backend/requirements.txt -r ml/requirements.txt

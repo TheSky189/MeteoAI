@@ -1,5 +1,4 @@
-fastapi>=0.115,<1
-uvicorn>=0.32,<1
-httpx>=0.28,<1
-
-redis>=5,<8
+fastapi==0.168.0
+uvicorn==0.56.0
+httpx==0.29.0
+redis==7.4.1
