@@ -1,2 +1,58 @@
 # MeteoAI
-AI-powered weather forecasting platform combining meteorological data, machine learning, Big Data and real-time analytics.
+
+Independent open-source weather platform by TheSky189. **v0.1.0 foundation (not a production release).**
+
+## What works in this version
+- FastAPI endpoints for city search and current/daily/hourly numerical forecasts from Open-Meteo.
+- Responsive Spanish Next.js dashboard, city search and seven-day outlook.
+- Forecast-source attribution, retrieval timestamp and error handling.
+- Leakage-aware evaluation primitives and deterministic unit tests.
+- Docker Compose and CI configuration.
+
+No proprietary AI forecast is generated yet. Open-Meteo output is numerical forecast data, not official AEMET alerts.
+
+## Quick start
+Install Docker with Compose, then run:
+```sh
+docker compose up --build
+```
+Web: http://localhost:3000 · API docs: http://localhost:8000/docs
+
+For local development use Python 3.12 and Node 22:
+```sh
+cd backend
+python -m venv .venv
+# macOS/Linux: source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements-dev.txt
+python -m uvicorn app.main:app --reload
+```
+In another terminal:
+```sh
+cd frontend
+npm install
+npm run dev
+```
+
+## Tests
+From repository root after installing backend dev requirements:
+```sh
+python -m pytest -q tests
+cd backend
+python -m pytest -q tests
+cd ../frontend
+npm install
+npm run typecheck
+npm run build
+```
+
+## Roadmap
+- v0.2: AEMET incremental ingestion, archived model runs, Spark/Parquet, PostgreSQL and Redis integration.
+- v0.3: Random Forest, LightGBM and XGBoost forecast correction; rolling-origin validation, calibration, uncertainty.
+- v0.4+: API persistence, MapLibre maps, ES/CA/EN/ZH, analytics dashboard and automated updates.
+- v2.0: verified end-to-end deployment and public release.
+
+## Attribution and data
+Inspired by the earlier [P3 Meteo BigData academic project](https://github.com/TheSky189/PROJECT-PREDICCION-METEOROLOGICA) by Jiajiao Xu and Jordi Vidal. This repository starts with new implementation code. Data from [Open-Meteo](https://open-meteo.com/); review provider usage terms before commercial deployment. Keep API keys in local environment or secret stores.
+
+MIT license applies to repository code, not third-party data.

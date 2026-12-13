@@ -1,0 +1,4 @@
+@import "tailwindcss";
+:root { color-scheme: dark; }
+body { margin: 0; background: #071321; color: #e5eef7; font-family: system-ui, sans-serif; }
+button { cursor: pointer; }
