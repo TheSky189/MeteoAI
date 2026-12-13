@@ -28,7 +28,7 @@ def parse_daily(payload, station, retrieved_at):
                            temp_max=hi,temp_min=lo,precipitation=rain,rain_probability=None if prob is None else prob/100))
     return result
 
-def capture(client, station, latitude, longitude, days=7):
+def capture(client, station, latitude, longitude, days=8):
     if not -90 <= latitude <= 90 or not -180 <= longitude <= 180 or not 1 <= days <= 14:
         raise ValueError("Invalid location or horizon")
     response = client.get(URL, params={"latitude":latitude,"longitude":longitude,"forecast_days":days,

@@ -1,0 +1,540 @@
+{
+  "schema_version": 2,
+  "kind": "retrospective_unverified",
+  "deployable": false,
+  "results": [
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 1,
+      "target": "max",
+      "metric": "mae",
+      "validation": {
+        "bias": 1.3590535591270165,
+        "random_forest": 1.2283473306498864,
+        "xgboost": 1.214624962744585,
+        "lightgbm": 1.2289349446865283
+      },
+      "selected": "xgboost",
+      "holdout": {
+        "bias": 1.5299415379629282,
+        "random_forest": 1.4594221656043742,
+        "xgboost": 1.3984515410411607,
+        "lightgbm": 1.432920720775944,
+        "numerical": 1.9538461538461538
+      },
+      "train_days": 561,
+      "test_days": 143,
+      "test_start": "2025-08-11",
+      "test_end": "2025-12-31"
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 2,
+      "target": "max",
+      "metric": "mae",
+      "validation": {
+        "bias": 1.3515804277463803,
+        "random_forest": 1.3263832637569744,
+        "xgboost": 1.2996035338669958,
+        "lightgbm": 1.373166697955975
+      },
+      "selected": "xgboost",
+      "holdout": {
+        "bias": 1.5332949697887088,
+        "random_forest": 1.490932700481331,
+        "xgboost": 1.464521470844381,
+        "lightgbm": 1.4676520887763018,
+        "numerical": 2.0552447552447553
+      },
+      "train_days": 559,
+      "test_days": 143,
+      "test_start": "2025-08-11",
+      "test_end": "2025-12-31"
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 3,
+      "target": "max",
+      "metric": "mae",
+      "validation": {
+        "bias": 1.5163203480041054,
+        "random_forest": 1.4621184195300279,
+        "xgboost": 1.4370693780893036,
+        "lightgbm": 1.4942901535167605
+      },
+      "selected": "xgboost",
+      "holdout": {
+        "bias": 1.5634307637942348,
+        "random_forest": 1.4862709495306905,
+        "xgboost": 1.4589918660524657,
+        "lightgbm": 1.488181493531433,
+        "numerical": 2.1112676056338033
+      },
+      "train_days": 558,
+      "test_days": 142,
+      "test_start": "2025-08-12",
+      "test_end": "2025-12-31"
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 4,
+      "target": "max",
+      "metric": "mae",
+      "validation": {
+        "bias": 1.701198632674187,
+        "random_forest": 1.7388403850125536,
+        "xgboost": 1.7100995986899608,
+        "lightgbm": 1.7780157940240193
+      },
+      "selected": "bias",
+      "holdout": {
+        "bias": 1.6911389198500353,
+        "random_forest": 1.7115275612267038,
+        "xgboost": 1.7543862307575386,
+        "lightgbm": 1.6405951287287341,
+        "numerical": 2.2232394366197177
+      },
+      "train_days": 556,
+      "test_days": 142,
+      "test_start": "2025-08-12",
+      "test_end": "2025-12-31"
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 5,
+      "target": "max",
+      "metric": "mae",
+      "validation": {
+        "bias": 1.6850334858372351,
+        "random_forest": 1.8533859931976093,
+        "xgboost": 1.7968015658757035,
+        "lightgbm": 1.8573928718399033
+      },
+      "selected": "bias",
+      "holdout": {
+        "bias": 1.7710428636802766,
+        "random_forest": 1.8412380731981361,
+        "xgboost": 1.764459263774711,
+        "lightgbm": 1.8588625413445068,
+        "numerical": 2.262676056338028
+      },
+      "train_days": 554,
+      "test_days": 142,
+      "test_start": "2025-08-12",
+      "test_end": "2025-12-31"
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 6,
+      "target": "max",
+      "metric": "mae",
+      "validation": {
+        "bias": 1.8715758399984073,
+        "random_forest": 2.056469787170382,
+        "xgboost": 1.9515963551781652,
+        "lightgbm": 2.0579096113894675
+      },
+      "selected": "bias",
+      "holdout": {
+        "bias": 1.7145539906103286,
+        "random_forest": 1.7705576127235252,
+        "xgboost": 1.6764801107661829,
+        "lightgbm": 1.8096465007065643,
+        "numerical": 2.261971830985916
+      },
+      "train_days": 552,
+      "test_days": 142,
+      "test_start": "2025-08-12",
+      "test_end": "2025-12-31"
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 7,
+      "target": "max",
+      "metric": "mae",
+      "validation": {
+        "bias": 2.027148719993519,
+        "random_forest": 2.248589339243462,
+        "xgboost": 2.190635153514878,
+        "lightgbm": 2.2482541190678775
+      },
+      "selected": "bias",
+      "holdout": {
+        "bias": 1.9186299615877085,
+        "random_forest": 2.04984872252911,
+        "xgboost": 2.032714323164292,
+        "lightgbm": 2.024131114214926,
+        "numerical": 2.2330985915492954
+      },
+      "train_days": 550,
+      "test_days": 142,
+      "test_start": "2025-08-12",
+      "test_end": "2025-12-31"
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 1,
+      "target": "min",
+      "metric": "mae",
+      "validation": {
+        "bias": 1.0137464252367923,
+        "random_forest": 0.9234726135156924,
+        "xgboost": 0.9234401136774353,
+        "lightgbm": 0.9352224808179822
+      },
+      "selected": "xgboost",
+      "holdout": {
+        "bias": 1.2265160864091338,
+        "random_forest": 1.0248175420233852,
+        "xgboost": 1.019685067689711,
+        "lightgbm": 1.042793411402682,
+        "numerical": 1.4608391608391607
+      },
+      "train_days": 561,
+      "test_days": 143,
+      "test_start": "2025-08-11",
+      "test_end": "2025-12-31"
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 2,
+      "target": "min",
+      "metric": "mae",
+      "validation": {
+        "bias": 1.0953804608534614,
+        "random_forest": 0.9405703800637979,
+        "xgboost": 0.972900183495197,
+        "lightgbm": 0.9512358404374648
+      },
+      "selected": "random_forest",
+      "holdout": {
+        "bias": 1.1918823573564181,
+        "random_forest": 0.9837359317289875,
+        "xgboost": 0.9931015655137858,
+        "lightgbm": 0.9916588486026023,
+        "numerical": 1.386013986013986
+      },
+      "train_days": 559,
+      "test_days": 143,
+      "test_start": "2025-08-11",
+      "test_end": "2025-12-31"
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 3,
+      "target": "min",
+      "metric": "mae",
+      "validation": {
+        "bias": 1.1760765655531706,
+        "random_forest": 1.0008232999555744,
+        "xgboost": 0.9907600787697184,
+        "lightgbm": 1.0119650740191704
+      },
+      "selected": "xgboost",
+      "holdout": {
+        "bias": 1.1948205361199449,
+        "random_forest": 1.0275372806516678,
+        "xgboost": 1.0007907168651131,
+        "lightgbm": 1.0181921642733749,
+        "numerical": 1.3478873239436617
+      },
+      "train_days": 558,
+      "test_days": 142,
+      "test_start": "2025-08-12",
+      "test_end": "2025-12-31"
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 4,
+      "target": "min",
+      "metric": "mae",
+      "validation": {
+        "bias": 1.283752548709971,
+        "random_forest": 1.1006889292770305,
+        "xgboost": 1.0716568059442992,
+        "lightgbm": 1.1157942039829338
+      },
+      "selected": "xgboost",
+      "holdout": {
+        "bias": 1.3267605633802815,
+        "random_forest": 1.1500661428006511,
+        "xgboost": 1.1430978752475913,
+        "lightgbm": 1.1522732285403046,
+        "numerical": 1.446478873239437
+      },
+      "train_days": 556,
+      "test_days": 142,
+      "test_start": "2025-08-12",
+      "test_end": "2025-12-31"
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 5,
+      "target": "min",
+      "metric": "mae",
+      "validation": {
+        "bias": 1.385447132966063,
+        "random_forest": 1.3265790182390296,
+        "xgboost": 1.295795469298818,
+        "lightgbm": 1.3088720837624173
+      },
+      "selected": "xgboost",
+      "holdout": {
+        "bias": 1.4752148268673415,
+        "random_forest": 1.3309758250356845,
+        "xgboost": 1.3397323934413807,
+        "lightgbm": 1.355308540340694,
+        "numerical": 1.5415492957746477
+      },
+      "train_days": 554,
+      "test_days": 142,
+      "test_start": "2025-08-12",
+      "test_end": "2025-12-31"
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 6,
+      "target": "min",
+      "metric": "mae",
+      "validation": {
+        "bias": 1.5478557706185954,
+        "random_forest": 1.3884818657048954,
+        "xgboost": 1.3493178674793045,
+        "lightgbm": 1.3710306516470478
+      },
+      "selected": "xgboost",
+      "holdout": {
+        "bias": 1.5532991426821796,
+        "random_forest": 1.3979057910726223,
+        "xgboost": 1.393136880306763,
+        "lightgbm": 1.4029098501763246,
+        "numerical": 1.5795774647887322
+      },
+      "train_days": 552,
+      "test_days": 142,
+      "test_start": "2025-08-12",
+      "test_end": "2025-12-31"
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 7,
+      "target": "min",
+      "metric": "mae",
+      "validation": {
+        "bias": 1.6694031553916338,
+        "random_forest": 1.448722223756305,
+        "xgboost": 1.4057029754519257,
+        "lightgbm": 1.448561844319324
+      },
+      "selected": "xgboost",
+      "holdout": {
+        "bias": 1.6917618437900133,
+        "random_forest": 1.5475415463121291,
+        "xgboost": 1.5232855470090263,
+        "lightgbm": 1.5305514809165135,
+        "numerical": 1.7288732394366197
+      },
+      "train_days": 550,
+      "test_days": 142,
+      "test_start": "2025-08-12",
+      "test_end": "2025-12-31"
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 1,
+      "target": "rain",
+      "metric": "brier",
+      "validation": {
+        "climatology": 0.20698707822778134,
+        "random_forest": 0.14073290454264262,
+        "xgboost": 0.1563649213683686,
+        "lightgbm": 0.16024875403767969
+      },
+      "selected": "random_forest",
+      "holdout": {
+        "climatology": 0.23526617196890023,
+        "random_forest": 0.19837726937551925,
+        "xgboost": 0.1955711052093809,
+        "lightgbm": 0.20322302698944575,
+        "deterministic_wet": 0.3153846153846154
+      },
+      "train_days": 512,
+      "test_days": 130,
+      "test_start": "2025-08-11",
+      "test_end": "2025-12-31"
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 2,
+      "target": "rain",
+      "metric": "brier",
+      "validation": {
+        "climatology": 0.20672211265746906,
+        "random_forest": 0.14671941590961973,
+        "xgboost": 0.15165319313437703,
+        "lightgbm": 0.1598206255141606
+      },
+      "selected": "random_forest",
+      "holdout": {
+        "climatology": 0.23511341791618606,
+        "random_forest": 0.20934578525464345,
+        "xgboost": 0.20733073828773568,
+        "lightgbm": 0.22884663260669377,
+        "deterministic_wet": 0.34615384615384615
+      },
+      "train_days": 510,
+      "test_days": 130,
+      "test_start": "2025-08-11",
+      "test_end": "2025-12-31"
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 3,
+      "target": "rain",
+      "metric": "brier",
+      "validation": {
+        "climatology": 0.20710737372127563,
+        "random_forest": 0.14812440804338167,
+        "xgboost": 0.1492927391250952,
+        "lightgbm": 0.16350255655818674
+      },
+      "selected": "random_forest",
+      "holdout": {
+        "climatology": 0.23496216800125908,
+        "random_forest": 0.22911504470577412,
+        "xgboost": 0.22801227755795947,
+        "lightgbm": 0.2360857697743698,
+        "deterministic_wet": 0.35384615384615387
+      },
+      "train_days": 508,
+      "test_days": 130,
+      "test_start": "2025-08-11",
+      "test_end": "2025-12-31"
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 4,
+      "target": "rain",
+      "metric": "brier",
+      "validation": {
+        "climatology": 0.20704341217137645,
+        "random_forest": 0.16833401726305353,
+        "xgboost": 0.18015569542787957,
+        "lightgbm": 0.1945718270026558
+      },
+      "selected": "random_forest",
+      "holdout": {
+        "climatology": 0.23481247228454652,
+        "random_forest": 0.22052905500764022,
+        "xgboost": 0.2267427073701564,
+        "lightgbm": 0.2373609041413842,
+        "deterministic_wet": 0.38461538461538464
+      },
+      "train_days": 506,
+      "test_days": 130,
+      "test_start": "2025-08-11",
+      "test_end": "2025-12-31"
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 5,
+      "target": "rain",
+      "metric": "brier",
+      "validation": {
+        "climatology": 0.20793946207225333,
+        "random_forest": 0.19928218044149415,
+        "xgboost": 0.20634955245911446,
+        "lightgbm": 0.22518536469276948
+      },
+      "selected": "random_forest",
+      "holdout": {
+        "climatology": 0.23466438213462018,
+        "random_forest": 0.22253724443609038,
+        "xgboost": 0.21948506663493078,
+        "lightgbm": 0.2245945755047924,
+        "deterministic_wet": 0.4307692307692308
+      },
+      "train_days": 504,
+      "test_days": 130,
+      "test_start": "2025-08-11",
+      "test_end": "2025-12-31"
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 6,
+      "target": "rain",
+      "metric": "brier",
+      "validation": {
+        "climatology": 0.20723136602348374,
+        "random_forest": 0.1934734794711061,
+        "xgboost": 0.1945942070828846,
+        "lightgbm": 0.20397261203922523
+      },
+      "selected": "random_forest",
+      "holdout": {
+        "climatology": 0.23571089069632326,
+        "random_forest": 0.23119903672640113,
+        "xgboost": 0.21978739122486507,
+        "lightgbm": 0.24312530591851855,
+        "deterministic_wet": 0.3875968992248062
+      },
+      "train_days": 503,
+      "test_days": 129,
+      "test_start": "2025-08-12",
+      "test_end": "2025-12-31"
+    },
+    {
+      "station": "0200E",
+      "model": "gfs_seamless",
+      "lead_days": 7,
+      "target": "rain",
+      "metric": "brier",
+      "validation": {
+        "climatology": 0.20815071195365345,
+        "random_forest": 0.20592405009221876,
+        "xgboost": 0.21614102028925403,
+        "lightgbm": 0.21400926024824116
+      },
+      "selected": "random_forest",
+      "holdout": {
+        "climatology": 0.23555859084412062,
+        "random_forest": 0.2653857793975828,
+        "xgboost": 0.24185146070290206,
+        "lightgbm": 0.27373710188714045,
+        "deterministic_wet": 0.4496124031007752
+      },
+      "train_days": 501,
+      "test_days": 129,
+      "test_start": "2025-08-12",
+      "test_end": "2025-12-31"
+    }
+  ],
+  "skipped": [],
+  "rain_threshold_mm": 0.1,
+  "rain_note": "Uncalibrated classifier probabilities; archive lacks provider probability. Compare climatology and deterministic wet-day baseline.",
+  "requested_start": "2024-01-01",
+  "requested_end": "2025-12-31",
+  "timezone": "Europe/Madrid",
+  "latitude": 41.4183333333,
+  "longitude": 2.1241666667
+}

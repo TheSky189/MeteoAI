@@ -13,6 +13,7 @@ def commands():
     result=[[sys.executable,"-m","pipeline.capture","--station",station,"--latitude",lat,"--longitude",lon]]
     if os.getenv("AEMET_API_KEY"):
         result.append([sys.executable,"-m","pipeline","--station",station])
+    result.append([sys.executable,"-m","pipeline.prospective"])
     if os.getenv("DATABASE_URL"):
         result.append([sys.executable,"-m","pipeline.postgres"])
     return result

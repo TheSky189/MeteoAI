@@ -12,6 +12,7 @@ from .previous_runs import download,save as save_hourly
 from ml.historical import export
 from ml.retrospective import evaluate
 from ml.research_compare import evaluate as compare
+from ml.research_calibrated import evaluate as calibrated
 import csv
 
 def main():
@@ -24,6 +25,7 @@ def main():
     p.add_argument("--model",default="gfs_seamless")
     p.add_argument("--timezone",default="Europe/Madrid")
     p.add_argument("--compare",action="store_true")
+    p.add_argument("--calibrated",action="store_true")
     p.add_argument("--out",default="data/research")
     a=p.parse_args()
     key=os.environ.get("AEMET_API_KEY")
@@ -35,7 +37,7 @@ def main():
             save(conn,fetch(client,a.station,first,last,key))
             save_hourly(conn,download(client,a.station,a.latitude,a.longitude,first,last,a.model))
         export(conn,out/"historical.csv",a.timezone)
-    with (out/"historical.csv").open(encoding="utf-8") as f:report=(compare if a.compare else evaluate)(csv.DictReader(f))
+    with (out/"historical.csv").open(encoding="utf-8") as f:report=(calibrated if a.calibrated else compare if a.compare else evaluate)(csv.DictReader(f))
     report.update({"requested_start":str(a.start),"requested_end":str(a.end),"timezone":a.timezone,"latitude":a.latitude,"longitude":a.longitude})
     (out/"report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
     print(json.dumps(report,indent=2))
